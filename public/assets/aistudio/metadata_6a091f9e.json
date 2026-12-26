@@ -1,0 +1,6 @@
+{
+    "uuid": "vlog-recorder@creator",
+    "name": "Vlog Recorder",
+    "description": "Startet und stoppt die Webcam-Aufnahme für Vlogs mit einem Klick",
+    "icon": "camera-web"
+}

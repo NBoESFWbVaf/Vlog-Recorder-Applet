@@ -1,0 +1,447 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "page-general",
+            "page-hud",
+            "page-hud-style"
+        ],
+        "page-general": {
+            "type": "page",
+            "title": "Aufnahme & Vorschau",
+            "sections": [
+                "section-capture",
+                "section-window",
+                "section-recording"
+            ]
+        },
+        "page-hud": {
+            "type": "custom",
+            "title": "HUD-Felder",
+            "file": "hud_settings_widget.py",
+            "widget": "HudFieldsPage"
+        },
+        "page-hud-style": {
+            "type": "page",
+            "title": "HUD-Position, Design & Audio",
+            "sections": [
+                "section-hud-layout",
+                "section-hud-colors",
+                "section-hud-typography",
+                "section-hud-audio"
+            ]
+        },
+        "section-capture": {
+            "type": "section",
+            "title": "Kamera, Bildbeschnitt (Crop), Spiegelung & Audio",
+            "keys": [
+                "videoDevice",
+                "resolution",
+                "videoOrientation",
+                "cropTop",
+                "cropBottom",
+                "cropLeft",
+                "cropRight",
+                "framerate",
+                "mirrorPreview",
+                "mirrorRecording",
+                "audioSource",
+                "audioSyncOffsetMs"
+            ]
+        },
+        "section-window": {
+            "type": "section",
+            "title": "Vorschaufenster & Skalierung",
+            "keys": [
+                "previewScale",
+                "previewEngine",
+                "borderlessWindow",
+                "alwaysOnTop",
+                "draggableWindow"
+            ]
+        },
+        "section-recording": {
+            "type": "section",
+            "title": "Aufnahme, Kompression & Endformat",
+            "keys": [
+                "outputFormat",
+                "videoCrf",
+                "outputDir",
+                "x264ZeroLatency"
+            ]
+        },
+        "section-hud-layout": {
+            "type": "section",
+            "title": "Position von HUD, REC & Countdown",
+            "keys": [
+                "hudPosition",
+                "recPosition",
+                "hudShowRecIndicator",
+                "hudShowCountdown"
+            ]
+        },
+        "section-hud-colors": {
+            "type": "section",
+            "title": "Farben & Hintergrund-Transparenz",
+            "keys": [
+                "hudBgColor",
+                "hudBgTransparency",
+                "hudLabelColor",
+                "hudValueColor"
+            ]
+        },
+        "section-hud-typography": {
+            "type": "section",
+            "title": "Schriftart, Größe & Zeilenabstand",
+            "keys": [
+                "hudLabelFont",
+                "hudValueFont",
+                "hudFontSize",
+                "hudLineSpacing"
+            ]
+        },
+        "section-hud-audio": {
+            "type": "section",
+            "title": "Audio-Visualisierung im HUD",
+            "keys": [
+                "hudAudioVisualizer",
+                "hudWaveformSensitivity",
+                "hudAudioVizTarget"
+            ]
+        }
+    },
+    "videoDevice": {
+        "type": "entry",
+        "default": "/dev/video0",
+        "description": "Webcam-Gerät (v4l2)",
+        "tooltip": "Pfad zur Kamera unter Linux, standardmäßig /dev/video0"
+    },
+    "resolution": {
+        "type": "combobox",
+        "default": "1280x720",
+        "description": "Aufnahme-Auflösung",
+        "options": {
+            "1280x720 (720p)": "1280x720",
+            "1920x1080 (1080p Full-HD)": "1920x1080",
+            "640x480 (480p)": "640x480"
+        },
+        "tooltip": "Gilt für die Aufnahme — die Größe des Vorschaufensters wird separat über „Größe des Vorschaufensters“ gesteuert"
+    },
+    "videoOrientation": {
+        "type": "combobox",
+        "default": "landscape",
+        "description": "Bildformat (Landscape / Portrait-Crop)",
+        "options": {
+            "Landscape (16:9 – Querformat, Standard)": "landscape",
+            "Portrait (9:16 – Hochformat, Beschnitt ohne Drehung)": "portrait"
+        },
+        "tooltip": "Im Portrait-Modus wird das Kamerabild ohne Drehung mittig auf 9:16 beschnitten (Crop). Zusätzlich können alle vier Seiten darunter einzeln beschnitten werden."
+    },
+    "cropTop": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "units": "%",
+        "description": "Bildbeschnitt Oben (vertikaler Crop oben)",
+        "tooltip": "Schneidet das Aufnahmefenster vom oberen Rand her um 0 % bis 40 % zu. Das HUD verschiebt sich mit dem Beschnitt automatisch nach innen."
+    },
+    "cropBottom": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "units": "%",
+        "description": "Bildbeschnitt Unten (vertikaler Crop unten)",
+        "tooltip": "Schneidet das Aufnahmefenster vom unteren Rand her um 0 % bis 40 % zu. Das HUD verschiebt sich mit dem Beschnitt automatisch nach innen."
+    },
+    "cropLeft": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "units": "%",
+        "description": "Bildbeschnitt Links (horizontaler Crop links)",
+        "tooltip": "Schneidet das Aufnahmefenster vom linken Rand her um 0 % bis 40 % zu. Das HUD verschiebt sich mit dem Beschnitt automatisch nach innen."
+    },
+    "cropRight": {
+        "type": "spinbutton",
+        "default": 0,
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "units": "%",
+        "description": "Bildbeschnitt Rechts (horizontaler Crop rechts)",
+        "tooltip": "Schneidet das Aufnahmefenster vom rechten Rand her um 0 % bis 40 % zu. Das HUD verschiebt sich mit dem Beschnitt automatisch nach innen."
+    },
+    "framerate": {
+        "type": "combobox",
+        "default": 30,
+        "description": "Bildrate (fps)",
+        "options": {
+            "30 fps": 30,
+            "60 fps": 60,
+            "25 fps": 25
+        },
+        "tooltip": "60 fps halbiert die Kamera-Belichtungszeit, sofern Deine Webcam 60 fps in MJPEG unterstützt"
+    },
+    "mirrorPreview": {
+        "type": "switch",
+        "default": true,
+        "description": "Livebild horizontal spiegeln (Spiegel-Modus)",
+        "tooltip": "Spiegelt das Kamerabild im Vorschaufenster horizontal wie in einem echten Spiegel"
+    },
+    "mirrorRecording": {
+        "type": "switch",
+        "default": true,
+        "description": "Aufnahme horizontal spiegeln (wie im Livebild)",
+        "tooltip": "Spiegelt das Kamerabild auch in der aufgenommenen Videodatei horizontal, damit nichts seitenverkehrt zur Vorschau ist. Das eingebrannte HUD bleibt dabei richtig herum lesbar."
+    },
+    "audioSource": {
+        "type": "entry",
+        "default": "default",
+        "description": "PulseAudio-Quelle",
+        "tooltip": "PulseAudio/PipeWire-Eingang, standardmäßig \"default\""
+    },
+    "audioSyncOffsetMs": {
+        "type": "spinbutton",
+        "default": 120,
+        "min": -500,
+        "max": 500,
+        "step": 10,
+        "units": "ms",
+        "description": "Audio-Sync-Offset (Aufnahme)",
+        "tooltip": "Feinjustierung wie in OBS Studio: Positiv (+120 ms) wenn der Ton zu früh kommt (typisch bei USB-Webcams), negativ (−120 ms) wenn der Ton zu spät kommt, 0 = aus"
+    },
+    "outputFormat": {
+        "type": "combobox",
+        "default": "mkv",
+        "description": "Endformat der Aufnahme",
+        "options": {
+            "Matroska (.mkv) – Standard (absturzsicher, kein Remux)": "mkv",
+            "MP4 (.mp4) – Verlustfreies Remux (+faststart)": "mp4",
+            "QuickTime (.mov) – Verlustfreies Remux (+faststart)": "mov"
+        },
+        "tooltip": "Die Aufnahme erfolgt immer absturzsicher als MKV. Bei Standard-Einstellung MKV bleibt die Datei direkt erhalten; bei MP4/MOV wird beim Stoppen verlustfrei remuxt."
+    },
+    "videoCrf": {
+        "type": "scale",
+        "default": 23,
+        "min": 10,
+        "max": 40,
+        "step": 1,
+        "description": "Video-Kompression (H.264 CRF-Faktor: kleiner = höhere Qualität, größer = kleinere Datei)",
+        "tooltip": "Steuert die H.264-Kompression (Constant Rate Factor): 10–17 = nahezu verlustfrei (große Datei), 18–20 = sehr hohe Qualität, 23 = Standard (ausgewogen), 28–32 = starke Kompression (kleine Datei), 35–40 = maximale Kompression."
+    },
+    "outputDir": {
+        "type": "filechooser",
+        "default": "",
+        "select-dir": true,
+        "description": "Zielordner für Videos (leer = ~/Videos)",
+        "tooltip": "Leer lassen für den Standardordner ~/Videos"
+    },
+    "x264ZeroLatency": {
+        "type": "switch",
+        "default": true,
+        "description": "x264 Zero-Latency Preset (-tune zerolatency)",
+        "tooltip": "Verhindert Encoder-Rückstau beim Aufnehmen und Stoppen"
+    },
+    "previewScale": {
+        "type": "spinbutton",
+        "default": 55,
+        "min": 25,
+        "max": 150,
+        "step": 5,
+        "units": "%",
+        "description": "Größe des Vorschaufensters (Skalierung)",
+        "tooltip": "Legt die Fenstergröße des Livebilds in % der 720p-Basis fest (z. B. 50 % = 640×360, 55 % = 704×396, 75 % = 960×540, 100 % = 1280×720). Das Vorschaufenster kann außerdem jederzeit direkt mit der Maus am Fensterrand gezogen oder per Mausrad skaliert werden."
+    },
+    "previewEngine": {
+        "type": "combobox",
+        "default": "gtk3-cairo",
+        "description": "Vorschau-Engine",
+        "options": {
+            "Natives GTK 3 + Cairo Fenster (Empfohlen)": "gtk3-cairo",
+            "ffplay MJPEG-Fallback": "ffplay-fallback"
+        },
+        "tooltip": "Natives GTK3-Fenster läuft direkt im Cinnamon-VSync ohne ffplay-Puffer"
+    },
+    "borderlessWindow": {
+        "type": "switch",
+        "default": true,
+        "description": "Rahmenloses Vorschaufenster (Aus = mit Fensterrahmen & Schließen-Knopf beendet Aufnahme)",
+        "tooltip": "Ein: Rahmenloses Vorschaufenster (Aufnahme wird nur über das Applet-Icon beendet). Aus: Vorschaufenster mit Titelleiste — ein Klick auf den Fensterknopf „Schließen“ (X) beendet ebenfalls sofort sauber die Aufnahme."
+    },
+    "alwaysOnTop": {
+        "type": "switch",
+        "default": true,
+        "description": "Vorschau immer im Vordergrund halten",
+        "tooltip": "Hält das Livebild über allen anderen Fenstern"
+    },
+    "draggableWindow": {
+        "type": "switch",
+        "default": true,
+        "description": "Rahmenloses Fenster per Maus verschiebbar",
+        "tooltip": "Ziehe das Vorschaufenster in der Mitte mit gedrückter linker Maustaste (oder skaliere es am Rand / per Mausrad)"
+    },
+    "hudPosition": {
+        "type": "combobox",
+        "default": "bottom-left",
+        "description": "Position des HUD (Aufnahme & Livebild)",
+        "options": {
+            "Links oben": "top-left",
+            "Oben mittig": "top-center",
+            "Rechts oben": "top-right",
+            "Rechts mittig": "right-center",
+            "Rechts unten": "bottom-right",
+            "Unten mittig": "bottom-center",
+            "Links unten": "bottom-left",
+            "Links mittig": "left-center"
+        },
+        "tooltip": "Legt fest, an welcher Position (Ecken oder Seitenmitten) das HUD sowohl im Livebild als auch in der Aufnahme erscheint"
+    },
+    "recPosition": {
+        "type": "combobox",
+        "default": "top-left",
+        "description": "Position der „● REC“-Anzeige (Livebild)",
+        "options": {
+            "Links oben": "top-left",
+            "Rechts oben": "top-right",
+            "Rechts unten": "bottom-right",
+            "Links unten": "bottom-left"
+        },
+        "tooltip": "Legt fest, in welcher Ecke die rote „● REC“-Aufnahmeanzeige im Livebild erscheint. Liegen HUD und REC in derselben Ecke, weicht das HUD automatisch nach innen aus."
+    },
+    "hudBgColor": {
+        "type": "colorchooser",
+        "default": "#000000",
+        "description": "Hintergrundfarbe des HUD",
+        "tooltip": "Farbe der abgerundeten HUD-Hintergrundbox (in Aufnahme und Livebild)"
+    },
+    "hudBgTransparency": {
+        "type": "spinbutton",
+        "default": 54,
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "units": "%",
+        "description": "Transparenz des HUD-Hintergrunds",
+        "tooltip": "0 % = komplett deckend (undurchsichtig), 54 % = Standard-Halbtransparenz, 100 % = komplett unsichtbarer Hintergrund"
+    },
+    "hudLabelColor": {
+        "type": "colorchooser",
+        "default": "#ff6666",
+        "description": "Schriftfarbe der Bezeichner (Titel)",
+        "tooltip": "Schriftfarbe für die linke Spalte des HUD (z. B. „Name:“, „Datum:“, „Uhrzeit:“)"
+    },
+    "hudValueColor": {
+        "type": "colorchooser",
+        "default": "#ffffff",
+        "description": "Schriftfarbe der Werte",
+        "tooltip": "Schriftfarbe für die rechte Spalte des HUD (z. B. Benutzername, aktuelles Datum, Uhrzeit)"
+    },
+    "hudLabelFont": {
+        "type": "fontchooser",
+        "default": "DejaVu Sans Mono",
+        "description": "Schriftart für Titel (Bezeichnung)",
+        "tooltip": "Wählt eine beliebige installierte Schriftart für die linke Titel-Spalte des HUD (z. B. „Name:“, „Datum:“). Die Größe im Dialog wird ignoriert; es gilt der Regler „Schriftgröße des HUD“ darunter."
+    },
+    "hudValueFont": {
+        "type": "fontchooser",
+        "default": "DejaVu Sans Mono",
+        "description": "Schriftart für Werte",
+        "tooltip": "Wählt eine beliebige installierte Schriftart für die rechte Werte-Spalte des HUD. Die Größe im Dialog wird ignoriert; es gilt der Regler „Schriftgröße des HUD“ darunter."
+    },
+    "hudFontSize": {
+        "type": "spinbutton",
+        "default": 12,
+        "min": 8,
+        "max": 36,
+        "step": 1,
+        "units": "px",
+        "description": "Schriftgröße des HUD",
+        "tooltip": "Schriftgröße in Pixeln (Basis 720p; wird bei 1080p-Aufnahmen automatisch proportional skaliert)"
+    },
+    "hudLineSpacing": {
+        "type": "spinbutton",
+        "default": 4,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Zeilenabstand des HUD",
+        "tooltip": "Zusätzlicher vertikaler Abstand zwischen den einzelnen HUD-Zeilen in Pixeln"
+    },
+    "hudAudioVisualizer": {
+        "type": "combobox",
+        "default": "vu-bars",
+        "description": "Visuelle Audio-Darstellung im HUD",
+        "options": {
+            "Stereo-VU-Pegelbalken (L/R LED + Peak-Hold & dB)": "vu-bars",
+            "Echtzeit-Oszilloskop / Audio-Waveform": "waveform",
+            "Kombiniert: Stereo-VU-Pegel + Echtzeit-Waveform": "hybrid",
+            "Ausgeschaltet (Keine Audio-Visualisierung)": "off"
+        },
+        "tooltip": "Zeigt im unteren Bereich des HUD-Blocks eine Live-Visualisierung des Mikrofonpegels (bewegt sich automatisch mit der HUD-Position und dem Portrait-Crop)."
+    },
+    "hudWaveformSensitivity": {
+        "type": "scale",
+        "default": 220,
+        "min": 50,
+        "max": 1000,
+        "step": 10,
+        "description": "Empfindlichkeit des Echtzeit-Oszilloskops (% Verstärkung)",
+        "tooltip": "Regelt die Ausschlag-Empfindlichkeit des Oszilloskops in Livebild & Aufnahme (50 % = gedämpft für laute Mikrofone, 220 % = Standard, 400–1000 % = hohe Empfindlichkeit für leise Mikrofone). Die Lautstärke der aufgenommenen Tonspur bleibt unverändert."
+    },
+    "hudAudioVizTarget": {
+        "type": "combobox",
+        "default": "both",
+        "description": "Anzeigeort der Audio-Visualisierung",
+        "options": {
+            "Aufnahme & Livebild (in Video einbrennen)": "both",
+            "Nur im Livebild anzeigen (Aufnahme ohne Audio-Grafik)": "preview-only"
+        },
+        "tooltip": "Legt fest, ob die Audio-Visualisierung auch direkt in die Videodatei eingebrannt oder nur zur Kontrolle im Livebild angezeigt wird."
+    },
+    "hudFields": {
+        "type": "generic",
+        "default": [
+            {
+                "enabled": true,
+                "label": "Name:",
+                "value": "{name}"
+            },
+            {
+                "enabled": true,
+                "label": "Datum:",
+                "value": "{date}"
+            },
+            {
+                "enabled": true,
+                "label": "Uhrzeit:",
+                "value": "{time}"
+            },
+            {
+                "enabled": true,
+                "label": "OS:",
+                "value": "{os}"
+            }
+        ],
+        "description": "HUD-Felder"
+    },
+    "hudShowRecIndicator": {
+        "type": "checkbox",
+        "default": true,
+        "description": "„● REC“-Anzeige im Livebild",
+        "tooltip": "Zeigt die rote Aufnahme-Anzeige in der gewählten Ecke im Livebild (nicht in der Videodatei)"
+    },
+    "hudShowCountdown": {
+        "type": "checkbox",
+        "default": true,
+        "description": "3-2-1-Startcountdown im Livebild",
+        "tooltip": "Zeigt beim Aufnahmestart den 3-Sekunden-Countdown mittig im Livebild"
+    }
+}

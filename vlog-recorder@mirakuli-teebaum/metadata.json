@@ -1,0 +1,8 @@
+{
+    "uuid": "vlog-recorder@mirakuli-teebaum",
+    "name": "Vlog-Recorder",
+    "version": "0.6.0",
+    "author": "Mirakuli Teebaum",
+    "description": "Startet und stoppt die Webcam-Aufnahme für Vlogs mit einem Klick (Python3 + GTK3 Echtzeit-Vorschau & HUD-Einstellungsdialog)",
+    "icon": "camera-web"
+}

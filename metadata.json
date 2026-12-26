@@ -1,0 +1,6 @@
+{
+  "name": "Vlog Recorder — Applet-Analyse & Export",
+  "description": "Analyse, Latenz-Optimierung und Export-Werkzeug für das Cinnamon Vlog Recorder Applet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
